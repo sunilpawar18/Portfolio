@@ -1,0 +1,248 @@
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  text-align: center;
+}
+
+/* Tabs wrap on small screens */
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+/* HOME */
+.profile {
+  display: flex;
+  flex-wrap: wrap;            /* stacks on mobile */
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.profile-img {
+  width: clamp(120px, 30vw, 160px);
+  height: clamp(120px, 30vw, 160px);
+  object-fit: cover;
+}
+.profile-info { text-align: left; }
+@media (max-width: 575.98px) {
+  .profile { flex-direction: column; }
+  .profile-info { text-align: center; }
+}
+
+/* EDUCATION */
+.edu-stepper { width: 100%; max-width: 600px; margin: 0 auto; }
+@media (max-width: 575.98px) {
+  .edu-stepper { flex-direction: column; gap: 16px; }
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+.progress {
+  width: 100%;
+  max-width: 25em;
+  font-variant: small-caps;
+}
+.progress-bar { color: white; }
+
+/* PROJECTS */
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+.card { border: none; }
+.project-card {
+  width: 100%;
+  max-width: 320px;
+}
+.card-img-top {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* RESUME – Drive style PDF card */
+.resume-wrap { display: flex; justify-content: center; margin-top: 16px; }
+
+.drive-card {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  text-align: left;
+  text-decoration: none;
+  color: #1f1f1f;
+  background: #f0f4f9;
+  border-radius: 12px;
+  padding: 8px;
+  transition: background-color .15s;
+}
+.drive-card:hover { background: #e9eef6; color: #1f1f1f; }
+.drive-card:focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
+
+.drive-card .card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 10px 8px;
+  min-height: 40px;
+}
+.drive-card .file-icon { color: #ea4335; font-size: 1.15rem; flex: none; }
+.drive-card .file-name {
+  flex: 1;
+  min-width: 0;
+  font-size: .875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.drive-card .more-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #444746;
+  flex: none;
+}
+.drive-card:hover .more-btn { background: rgba(31,31,31,.08); }
+
+.drive-card .preview {
+  background: #fff;
+  border-radius: 8px;
+  height: 168px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 18px;
+}
+.page {
+  width: 62%;
+  height: 200px;
+  background: #fff;
+  border: 1px solid #dadce0;
+  box-shadow: 0 1px 3px rgba(60,64,67,.25);
+  padding: 14px 12px;
+}
+.page .t { height: 7px; width: 55%; background: #3c4043; border-radius: 2px; margin-bottom: 10px; }
+.page .l { height: 4px; background: #dadce0; border-radius: 2px; margin-bottom: 6px; }
+.page .l.m { width: 85%; }
+.page .l.s { width: 70%; }
+.page .blk { height: 34px; background: #e8f0fe; border-radius: 3px; margin: 10px 0; }
+
+
+/* ---------- LOAD / TRANSITION EFFECTS ---------- */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes fillBar {
+  from { width: 0; }
+}
+
+/* 1. Tabs drop in when the page loads */
+.tabs-row {
+  animation: fadeDown .6s ease-out both;
+}
+
+/* 2. Every tab's content animates each time it is opened */
+.tab-pane.active {
+  animation: fadeUp .6s ease-out both;
+}
+
+/* 3. Home: photo zooms in, then the text follows */
+#pills-home.active .profile-img {
+  animation: zoomIn .7s cubic-bezier(.2, .8, .2, 1) .15s both;
+}
+#pills-home.active .profile-info h2 {
+  animation: fadeUp .6s ease-out .4s both;
+}
+#pills-home.active .profile-info h3 {
+  animation: fadeUp .6s ease-out .55s both;
+}
+
+/* 4. Education: steps appear one after another */
+#pills-Education.active .stepper-item {
+  animation: fadeUp .5s ease-out both;
+}
+#pills-Education.active .stepper-item:nth-child(1) { animation-delay: .1s; }
+#pills-Education.active .stepper-item:nth-child(2) { animation-delay: .3s; }
+#pills-Education.active .stepper-item:nth-child(3) { animation-delay: .5s; }
+
+/* 5. Skills: bars fill from 0 to their value */
+#pills-Skill.active .progress-bar {
+  animation: fillBar 1s ease-out both;
+}
+#pills-Skill.active .progress:nth-child(1) .progress-bar { animation-delay: .1s; }
+#pills-Skill.active .progress:nth-child(2) .progress-bar { animation-delay: .3s; }
+#pills-Skill.active .progress:nth-child(3) .progress-bar { animation-delay: .5s; }
+#pills-Skill.active .progress:nth-child(4) .progress-bar { animation-delay: .7s; }
+
+/* 6. Projects: cards slide up one by one */
+#pills-Projects.active .project-card {
+  animation: fadeUp .6s ease-out both;
+}
+#pills-Projects.active .project-card:nth-child(2) { animation-delay: .2s; }
+
+/* 7. Resume: PDF card zooms in */
+#pills-Resume.active .drive-card {
+  animation: zoomIn .6s ease-out .1s both;
+}
+
+/* Smooth hover lift on the cards */
+.project-card,
+.drive-card {
+  transition: transform .25s ease, box-shadow .25s ease, background-color .15s;
+}
+.project-card:hover,
+.drive-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+/* Respect users who turn off motion in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    font-size: 30px;
+    color: #333;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #007bff;
+    transform: translateY(-5px);
+}
